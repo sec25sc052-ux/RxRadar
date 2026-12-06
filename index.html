@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxRadar | Medicine Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #loginPage {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #063b55, #087e8b);
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            max-width: 85%;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .login-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: #087e8b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #dashboardPage {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage">
+    <div class="login-card">
+        <h1>💊 RxRadar</h1>
+        <h2>MediCare Central Hospital</h2>
+        <p>Medicine Intelligence Login</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</section>
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboardPage">
+
+    <header>
+        <h1>💊 RxRadar</h1>
+        <p>AI-Powered Medicine Supply Intelligence</p>
+    </header>
+
+    <main>
+        <h2>Dashboard Overview</h2>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Total Medicines</h3>
+                <p>150</p>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock</h3>
+                <p>12</p>
+            </div>
+
+            <div class="card">
+                <h3>Near Expiry</h3>
+                <p>8</p>
+            </div>
+
+            <div class="card">
+                <h3>Surplus Stock</h3>
+                <p>25</p>
+            </div>
+        </section>
+
+        <h2>Medicine Inventory</h2>
+
+        <table>
+            <tr>
+                <th>Medicine</th>
+                <th>Facility</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Expiry Date</th>
+                <th>Expiry Alert</th>
+            </tr>
+
+            <tr>
+                <td>Medicine X</td>
+                <td>Facility A</td>
+                <td>5</td>
+                <td>Low Stock</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+
+            <tr>
+                <td>Medicine Y</td>
+                <td>Facility B</td>
+                <td>100</td>
+                <td>Available</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+
+            <tr>
+                <td>Medicine Z</td>
+                <td>Facility C</td>
+                <td>120</td>
+                <td>Surplus</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+        </table>
+
+        <h2>Add New Medicine</h2>
+
+        <div class="medicine-form">
+            <input type="text" id="medicineName"
+                placeholder="Medicine Name">
+
+            <input type="text" id="facilityName"
+                placeholder="Facility Name">
+
+            <input type="number" id="stockQuantity"
+                placeholder="Stock Quantity">
+
+            <input type="date" id="expiryDate" required>
+
+            <button onclick="addMedicine()">
+                Add Medicine
+            </button>
+        </div>
+
+        <h2>Medicine Inventory Records</h2>
+
+        <table id="medicineTable">
+            <tr>
+                <th>Medicine</th>
+                <th>Facility</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Expiry Date</th>
+                <th>Expiry Alert</th>
+            </tr>
+        </table>
+
+        <h2>AI Recommendations</h2>
+
+        <div id="recommendations">
+            <button onclick="showRecommendations()">
+                Generate AI Recommendations
+            </button>
+        </div>
+
+        <h2>RxRadar AI Chatbot 🤖</h2>
+
+        <div class="chat-container">
+            <div id="chatBox">
+                <p>🤖 Hello! Welcome to RxRadar.
+                How can I help you?</p>
+            </div>
+
+            <input type="text" id="chatInput"
+                placeholder="Ask about medicine stock...">
+
+            <button onclick="sendChatMessage()">
+                Send
+            </button>
+        </div>
+    </main>
+
+</div>
+
+<!-- LOGIN FUNCTION -->
+<script>
+    document.getElementById("loginForm").addEventListener("submit",
+        function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            if (email && password) {
+                document.getElementById("loginPage").style.display = "none";
+                document.getElementById("dashboardPage").style.display = "block";
+            }
+        }
+    );
+</script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
